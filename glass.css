@@ -1,0 +1,547 @@
+/* Shared optical and color tokens for BetterTab. No remote styles or scripts. */
+:root {
+  --gl-radius-lg: 28px;
+  --gl-space-md: 14px;
+  --gl-font-size-md: 14px;
+  --gl-density: .48;
+  --gl-blur-surface: var(--bt-blur,22px);
+  --gl-curve: cubic-bezier(.22,.81,.26,1);
+  --gl-shadow-soft: 0 8px 24px #0a10251c,0 2px 5px #08132b1c;
+  --gl-shadow-panel: 0 22px 70px #05091540,0 3px 12px #08103021;
+}
+body.gl-base {
+  --gl-color-bg: #131a2b;
+  --gl-color-text: #fbfcff;
+  --gl-muted: #e1e6f0;
+  --gl-ink: 255 255 255;
+  --gl-wash: rgb(var(--bt-hue));
+  --gl-color-accent: var(--bt-mark);
+  --gl-on-accent: #111b2d;
+  --gl-button: #ffffff15;
+  --gl-active: #f6f9fff0;
+  --gl-active-text: #172136;
+  --gl-underlay: #10132140;
+  --gl-control: #ffffff12;
+  --gl-hover: #ffffff22;
+  --gl-line: #ffffff24;
+  --gl-light: #ffffff52;
+  --gl-color-border: #ffffff47;
+  --gl-error: #ffb6b4;
+  --gl-positive: #8df1cc;
+  --gl-toggle: #24b68b;
+  --gl-wet: linear-gradient(144deg,#ffffff25,transparent 38%,#ffffff05 69%,#ffffff18);
+  --gl-surface-strength: calc(27% + var(--gl-density) * 56%);
+  --gl-panel-strength: calc(62% + var(--gl-density) * 34%);
+  --gl-color-surface: color-mix(in srgb, var(--gl-wash) var(--gl-surface-strength), transparent);
+  --gl-panel: color-mix(in srgb,color-mix(in srgb,var(--gl-color-bg) 68%,var(--gl-wash)) var(--gl-panel-strength),transparent);
+  --gl-edge: inset 0 1px 1px #ffffff30, inset 0 -1px 1px #ffffff1c,inset 0 0 9px #ffffff0c;
+  --gl-filter: blur(var(--gl-blur-surface)) saturate(175%) brightness(1.04);
+  --gl-deep-filter: blur(calc(var(--gl-blur-surface) * 1.45)) saturate(155%);
+
+}
+[data-gl-theme="light"] body.gl-base {
+  --gl-color-bg: #f4f7fc;
+  --gl-color-text: #121b2d;
+  --gl-muted: #3d485b;
+  --gl-ink: 20 35 61;
+  --gl-wash: color-mix(in srgb,var(--bt-mark) 68%,white);
+  --gl-color-accent: #144eaa;
+  --gl-on-accent: #fff;
+  --gl-button: #ffffff70;
+  --gl-active: #fff;
+  --gl-active-text: #0e1b2d;
+  --gl-underlay: #32415f14;
+  --gl-control: #ffffff52;
+  --gl-hover: #ffffffa3;
+  --gl-line: #1d305023;
+  --gl-light: #ffffffd6;
+  --gl-color-border: #ffffffad;
+  --gl-error: #a61f34;
+  --gl-positive: #006847;
+  --gl-toggle: #0d9368;
+  --gl-wet: linear-gradient(150deg,#ffffff54,transparent 40%,#ffffff15 85%,#ffffff48);
+  --gl-surface-strength: calc(38% + var(--gl-density) * 52%);
+  --gl-panel-strength: calc(68% + var(--gl-density) * 31%);
+  --gl-edge: inset 0 1px 1px #fff9,inset 0 -1px 2px #fff7,inset 0 0 8px #fff3;
+}
+[data-gl-theme=light] body[data-tint=ocean] {--gl-color-accent:#006458; --gl-muted:#28494a}
+[data-gl-theme=light] body[data-tint=rose] {--gl-color-accent:#8e265b; --gl-muted:#564054}
+[data-gl-theme=light] body[data-tint=graphite] {--gl-color-accent:#26374f; --gl-wash:#c0ccdb}
+body.gl-base.gl-solid {
+  --gl-wet: linear-gradient(transparent,transparent);
+  --gl-filter:none; --gl-deep-filter:none;
+  --gl-panel:color-mix(in srgb,var(--gl-color-bg) 82%,var(--gl-wash));
+  --gl-color-surface:color-mix(in srgb,var(--gl-color-bg) 58%,var(--gl-wash));
+}
+@supports not (backdrop-filter:blur(1px)){
+  body.gl-base { --gl-panel:var(--gl-color-bg); --gl-color-surface:var(--gl-color-bg) }
+}
+
+/* Frosted surfaces share a thin directional rim. The reflection moves only
+   on the surface being touched, leaving controls and icons unobstructed. */
+body.gl-base :is(.topbar .round-btn,.profiles,.bt-chip,.dock,.sr-bar){
+  --gl-reflection: radial-gradient(ellipse 125px 80px at var(--gl-x,18%) var(--gl-y,-35px),#ffffff25,transparent);
+}
+body.gl-solid :is(.topbar .round-btn,.profiles,.bt-chip,.dock,.sr-bar){--gl-reflection:linear-gradient(transparent,transparent)}
+body.gl-base :is(.topbar .round-btn,.profiles,.bt-chip,.dock,.sr-bar),
+body.gl-base .search:not(.open) .sr-bar:hover,
+body.gl-base.tb-compact .profiles.open {
+  color:var(--gl-color-text);
+  background:var(--gl-reflection),var(--gl-wet),var(--gl-color-surface);
+  border:1px solid var(--gl-color-border);
+  box-shadow:var(--gl-edge),var(--gl-shadow-soft);
+  backdrop-filter:var(--gl-filter);
+}
+.topbar :is(.round-btn,.bt-chip){position:relative}
+.gl-base :is(.topbar .round-btn,.profiles,.bt-chip,.dock,.sr-bar,.bt-surface,.settings,.sheet,.add-sheet)::before{
+  content:"";position:absolute;inset:-1px;z-index:7;pointer-events:none;border-radius:inherit;
+  padding:1.2px;
+  background:linear-gradient(145deg,#ffffffed 2%,#ffffff0a 24%,#ffffff57 49%,#ffffff0a 67%,#ffffffc4);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+.gl-solid :is(.topbar .round-btn,.profiles,.bt-chip,.dock,.sr-bar,.bt-surface,.settings,.sheet,.add-sheet)::before{display:none}
+.gl-base .profiles{padding:4px;gap:2px;min-height:44px}
+.gl-base .profiles button{padding:7px 16px;color:inherit;font-size:var(--gl-font-size-md);font-weight:570;max-width:155px}
+.profiles button span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.gl-base .pill-thumb{
+  top:4px;bottom:4px;background:var(--gl-active);
+  box-shadow:0 2px 7px #0915302b,inset 0 1px 1px #fff;
+}
+.gl-base .profiles button[aria-pressed=true]{color:var(--gl-active-text)}
+.gl-base .profiles button:not([aria-pressed=true]):hover{background:var(--gl-hover)}
+.gl-base .topbar .round-btn,.gl-base .topbar .bt-chip{height:44px;transition:scale .2s var(--gl-curve),box-shadow .2s}
+.gl-base .topbar .round-btn{width:44px}
+body.gl-base .topbar :is(.round-btn[aria-pressed=true],.bt-chip.timing){
+  background:var(--gl-reflection),linear-gradient(155deg,#ffffff60,transparent),var(--bt-mark);
+  color:#17243a;border-color:#ffffffa8;
+}
+[data-gl-theme=light] body.gl-base .topbar :is(.round-btn[aria-pressed=true],.bt-chip.timing){
+  background:var(--gl-reflection),linear-gradient(135deg,#ffffff70,transparent),var(--gl-active);color:var(--gl-color-accent)
+}
+.gl-base .topbar :is(.round-btn,.bt-chip):active{scale:.94}
+.gl-base .topbar :is(.round-btn,.bt-chip):hover{box-shadow:var(--gl-edge),0 4px 17px #0a123c3b}
+.gl-base #btFocus svg{width:18px;height:18px}
+.gl-base #btReturn{position:fixed}
+body.gl-base .dock{
+  --tile-radius:calc(var(--tile)*.27);
+  padding:calc(var(--gap)*1.3);
+  border-radius:calc(var(--tile-radius) + var(--gap)*1.52);
+  box-shadow:var(--gl-edge),0 14px 32px #08091438,0 3px 8px #0305121c;
+}
+.gl-base .dock-fixed{border-color:var(--gl-line);padding-left:calc(var(--gap)*1.2)}
+.gl-base .dock .tile.util{
+  color:var(--gl-color-text);background:var(--gl-control);border-color:var(--gl-color-border);
+  box-shadow:inset 0 1px 2px var(--gl-light),0 2px 5px #0001;
+}
+.gl-base .dock .tile.util:hover{background:var(--gl-hover)}
+.gl-base .tile img {box-shadow:0 2px 3px #04081529,0 4px 9px #04081522}
+.gl-base .tile::after {box-shadow:inset 0 1px 1.3px #ffffff4d,inset 0 0 0 .7px #ffffff24}
+.gl-base .tile.util svg{width:calc(var(--tile)*.41);height:calc(var(--tile)*.41)}
+.gl-base .dock .drawer{background:color-mix(in srgb,var(--gl-color-bg) 87%,var(--gl-wash));color:var(--gl-color-text);border-color:var(--gl-color-border);box-shadow:var(--gl-edge),var(--gl-shadow-panel)}
+.gl-base .drawer :is(.drawer-head,.name){color:inherit}
+.gl-base .drawer-count,.gl-base .dock .empty{color:var(--gl-muted)}
+.gl-base .dock-wrap{bottom:4.6vh}
+.gl-base .search,.gl-base .search:not(.open) .sr-bar{width:min(472px,89vw)}
+.gl-base .search:not(.open) .sr-bar{height:54px;padding:0 10px 0 19px}
+.gl-base .search:not(.open) .sr-input{font-size:15px;font-weight:480}
+.gl-base .sr-glass-icon,.gl-base .sr-input,.gl-base .sr-engine,.gl-base .sr-chev{color:inherit}
+.gl-base .sr-glass-icon,.gl-base .sr-glass-icon svg{width:20px;height:20px}
+.gl-base .search:not(.ph-wait) .sr-input::placeholder{color:inherit;opacity:.92}
+.gl-base .sr-engine::after{background:var(--gl-line)}
+.gl-base .search.open .sr-bar{height:56px;box-shadow:var(--gl-edge),0 0 0 2px var(--gl-light),var(--gl-shadow-panel)}
+.gl-base #btFind{
+  padding:0 12px;height:34px;font-weight:600;gap:6px;
+  background:var(--gl-control);border:1px solid var(--gl-line);
+  box-shadow:inset 0 1px var(--gl-light);transition:background .2s;
+}
+.gl-base #btFind:hover {background:var(--gl-hover)}
+.gl-base .search .sr-hint{height:32px;max-width:94vw}
+.gl-base .sr-hint-inner{padding-top:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gl-base .sr-go{
+  border:none;cursor:pointer;background:var(--gl-color-accent);color:var(--gl-on-accent);
+  opacity:1;transform:translateY(-50%);
+}
+.gl-base .sr-go:hover{filter:brightness(1.13)}
+.gl-base .sr-go:active{scale:.94}
+.gl-base .dock-stack{align-items:center}
+.gl-base .topbar{justify-content:flex-end}
+.gl-base .profiles{margin-right:auto;flex:none}
+.gl-base.clock-mini.tb-compact .profiles.open{background:var(--gl-panel)}
+.gl-base.clock-mini:has(.profiles.open) .time{visibility:hidden}
+.gl-base #settingsDialog .city-results button{background:var(--gl-button);color:inherit}
+.gl-base #settingsDialog .city-results button:hover{background:var(--gl-hover)}
+.gl-base #btStudio .gl-card>label:has(input[type=range]){display:grid;grid-template-columns:minmax(87px,1fr) 43% 36px;}
+.gl-base #btStudio .gl-card>label input[type=range]{width:100%}
+.gl-base .sr-menu{max-height:min(340px,55vh)}
+.gl-base .sr-results{max-height:52vh;overflow:auto}
+.gl-base .sr-results :is(.sr-app,.sr-app span),.gl-base .sr-menu .sr-opt{color:inherit}
+.gl-base .sr-label{color:var(--gl-muted)}
+.gl-base :is(.sr-app.sel,.sr-app:hover,.sr-opt:hover,.sr-opt[aria-selected=true]){background:var(--gl-hover)}
+
+/* The clock has one live backdrop, one translucent film and a rim drawn from
+   the merged alpha of each glyph. No mirror of the wallpaper is needed. */
+.gl-base:not(.clock-mini) .date{font-size:clamp(16px,2.38vh,25px);font-weight:550;letter-spacing:-.018em}
+@font-face{
+  font-family:"BetterTab Liquid";
+  src:url("assets/fonts/bettertab-liquid.woff2") format("woff2");
+  font-weight:200 700;
+  font-display:block;
+  unicode-range:U+0030-003A;
+}
+body.liquid-time:not(.clock-mini)[data-dial=soft] #clock{
+  font-family:"BetterTab Liquid",Inter,system-ui,sans-serif;
+  font-weight:var(--clock-weight,400);
+  font-variant-numeric:normal;
+  text-rendering:geometricPrecision;
+  letter-spacing:normal;
+  padding-inline:min(5vw,50px);
+}
+/* Keep Auto and Pixels on the same metrics and allow space for four wide digits. */
+body.liquid-time:not(.clock-mini,.pixel-time)[data-dial=soft] #clock{
+  font-size:min(34vw, min(29vw, max(60px, 100vh * var(--liquid-default-px) / 1280)) * var(--clock-scale,1));
+}
+body.liquid-time:not(.clock-mini) #clock .digit-mask{
+  width:100%;height:100%;z-index:2;overflow:visible;
+}
+body:not(.liquid-time) #clockPolish,.no-edge #clockPolish,body.bt-economy #clockPolish{display:none}
+body.liquid-time:not(.clock-fade-off) .digit-mask{mask-image:var(--glass-fade)}
+body.liquid-time #clockDigits{
+  -webkit-text-stroke-width:0;
+  background-image:
+    linear-gradient(121deg,#fff2 9%,#fff0 27%,#ffffff2e 40%,#fff0 52%,#fff1 80%,#fff0),
+    linear-gradient(175deg,#ffffffe8 10%,var(--film) 32%,color-mix(in srgb,var(--film) 58%,transparent) 55%,var(--film) 80%,#ffffffad 98%);
+  filter:drop-shadow(0 .015em .018em #0a18314a) drop-shadow(0 .045em .09em #08183135);
+}
+body.liquid-time.clock-dark:not(.bt-playing) #clockDigits{--film:color-mix(in srgb,var(--glass-colour) calc(var(--lens-alpha) + 18%),transparent)}
+body.liquid-time.gl-solid #clockLens,body.liquid-time.gl-solid #clockPolish{display:none}
+body.liquid-time.gl-solid #clockDigits{background:none;color:var(--glass-colour);-webkit-text-stroke-width:0;mask:none;filter:none}
+
+/* Rounded Liquid Glass uses a tinted lens and a hairline edge on the live text. */
+@media (forced-colors:none){
+  body.liquid-time[data-dial=soft] #clockPolish{
+    filter:url(#liquidRim);
+    opacity:.9;
+    opacity:calc(var(--lens-edge) / 1.67px);
+  }
+  body.liquid-time[data-dial=soft]:not(.gl-solid,.clock-dark,.clock-tint) #clock{
+    --glass-colour:#8bd6fa;
+  }
+  body.liquid-time[data-dial=soft]:not(.gl-solid,.clock-dark,.clock-tint) #clockLens{
+    background-color:rgb(28 146 255 / var(--lens-alpha));
+  }
+  body.liquid-time[data-dial=soft]:not(.gl-solid,.clock-dark,.clock-tint,.bt-economy) #clockLens{
+    backdrop-filter:blur(var(--lens-blur)) saturate(.5) brightness(1.54);
+  }
+  body.liquid-time[data-dial=soft]:not(.gl-solid) #clockDigits{
+    background-image:none;
+    background-color:var(--film);
+    -webkit-text-stroke:calc(var(--lens-edge) * .14) rgb(185 247 255 / .2);
+    filter:none;
+  }
+}
+
+/* Panels use a denser grade than the dock, for long text on busy photos. */
+.gl-base :is(dialog.bt-surface,dialog.settings,dialog.add-sheet,dialog.sheet,dialog.ui-pop,.sr-menu,.sr-results,.menu:not(.w-menu)){
+  --text:var(--gl-color-text);--muted:var(--gl-muted);--accent:var(--gl-color-accent);
+  color:var(--gl-color-text);
+  border:1px solid var(--gl-color-border);
+  background:var(--gl-wet),var(--gl-panel);
+  box-shadow:var(--gl-edge),var(--gl-shadow-panel);
+  backdrop-filter:var(--gl-deep-filter);
+}
+[data-gl-theme=light] .gl-base :is(dialog.bt-surface,dialog.settings,dialog.add-sheet,dialog.sheet,dialog.ui-pop){color-scheme:light}
+[data-gl-theme=dark] .gl-base :is(dialog.bt-surface,dialog.settings,dialog.add-sheet,dialog.sheet,dialog.ui-pop){color-scheme:dark}
+.gl-base :is(.settings,.bt-surface,.add-sheet,.sheet){border-radius:var(--gl-radius-lg)}
+body:has(#settingsDialog[open],#btStudio[open]) :is(.topbar,.tip){visibility:hidden}
+.gl-base :is(#btStudio,#settingsDialog)::backdrop{background:#0813270a;backdrop-filter:none}
+.gl-base :is(.add-sheet,.sheet,#btPalette)::backdrop{background:#0c132838;backdrop-filter:blur(4px)}
+.gl-base :is(#btPages,#settingsBody,.as-pane,#btMatches,.order-list){scrollbar-color:rgb(var(--gl-ink)/.22) transparent}
+.gl-base #btStudio[open]{
+  inset:16px 16px 16px auto;width:min(404px,calc(100vw - 32px));margin:0;
+  height:auto;max-height:calc(100dvh - 32px);
+}
+.gl-base #settingsDialog{width:min(404px,calc(100vw - 32px))}
+.gl-base .bt-heading,.gl-base .sp-head{padding:18px 18px 12px 22px}
+.gl-base .bt-heading h2,.gl-base .sp-head h2,.gl-base dialog.sheet h2{
+  color:var(--gl-color-text);font-size:21px;font-weight:650;letter-spacing:-.04em;
+}
+.gl-base :is(.sp-close,#btClose) {
+  background:var(--gl-button);color:var(--gl-color-text);
+  border:1px solid var(--gl-line);height:32px;width:32px;display:grid;place-content:center;
+}
+.gl-base :is(.sp-close,#btClose):hover{background:var(--gl-hover)}
+.gl-base #btPages {padding:0 20px 16px;scroll-padding:10px;min-height:0}
+.gl-base #btPages :is(p,small,output,.bt-empty),.gl-base #btPalette :is(small,kbd,p),.gl-base dialog.ui-pop p{color:var(--gl-muted)}
+.gl-base #btPages h3,.gl-base dialog.ui-pop h3{color:inherit}
+.gl-base .bt-surface h3{font-size:15px;letter-spacing:-.025em}
+.gl-base .bt-surface .bt-line{min-height:42px}
+.gl-base #btStudio .gl-section{margin:9px 1px 3px;min-height:34px}
+.gl-base #btStudio .bt-link{display:inline-flex;align-items:center;gap:1px;color:var(--gl-color-accent);font-size:12px;font-weight:590}
+#btStudio :is(.bt-link,#btSettings) svg{width:14px;height:14px;vertical-align:middle;stroke-width:2}
+.gl-base #btNav,.gl-base .s-seg,.gl-base .pick-views,.gl-base #btSchemes{
+  background:var(--gl-underlay);padding:3px;gap:2px;border:1px solid var(--gl-line);
+  border-radius:16px;box-shadow:inset 0 1px 2px #07102a0c;
+}
+.gl-base #btNav{margin:0 18px 4px}
+.gl-base #btSchemes{display:flex}
+.gl-base #btSchemes button,.gl-base #btNav button{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  flex:1;min-width:0;padding:9px 5px;font-size:12.5px;
+  letter-spacing:-.01em;line-height:1.25;color:inherit;white-space:nowrap;
+  background:transparent;border:none;font-weight:560;border-radius:12px;
+}
+.gl-base #btSchemes svg{width:16px;height:16px}
+.gl-base :is(.s-seg,.pick-views) button{color:var(--gl-color-text)}
+.gl-base :is(#btNav,#btSchemes,.s-seg,.pick-views) button:hover,
+.gl-base .s-seg button:not([aria-checked=true]):hover{background:var(--gl-hover);color:var(--gl-color-text)}
+.gl-base :is(#btNav,#btSchemes,.s-seg,.pick-views) button:is([aria-pressed=true],[aria-checked=true],[aria-selected=true]),
+.gl-base :is(#btDurations,#btAudio) button[aria-pressed=true]{
+  color:var(--gl-active-text);background:var(--gl-active);box-shadow:inset 0 1px #fff,0 1px 5px #1016312b;
+}
+.gl-base #btThemes{gap:4px;padding:13px 0 10px}
+.gl-base #btThemes button{
+  border:0;display:grid;justify-items:center;align-content:center;gap:6px;
+  height:64px;background:none;color:inherit;overflow:visible;outline:none;
+  font-size:12px;font-weight:530;
+}
+.gl-sample{
+  width:34px;height:34px;border:1px solid #ffffff8c;border-radius:50%;
+  box-shadow:inset 0 2px 3px #ffffff66,inset 0 -2px 4px #0e1b3844,0 3px 6px #070c211c;
+  background:radial-gradient(ellipse farthest-corner at 30% 10%,#ffffffcb,transparent 42%),
+    linear-gradient(150deg,var(--bt-mark),rgb(var(--bt-hue)) 80%);
+  display:grid;place-items:center;transition:scale .18s var(--gl-curve)
+}
+.gl-sample svg{opacity:0;stroke-width:2.7;color:#fff;filter:drop-shadow(0 1px 2px #111c)}
+#btThemes button:hover .gl-sample{scale:1.07}
+#btThemes button[aria-pressed=true] .gl-sample{
+  outline:2px solid var(--gl-color-text);outline-offset:2px;
+}
+#btThemes button[aria-pressed=true] svg{opacity:1}
+#btStudio .gl-card,.gl-base #btPermissions,.gl-base :is(.bt-group,.bt-empty){
+  padding:1px var(--gl-space-md);background:var(--gl-control);border:1px solid var(--gl-line);
+  border-radius:18px;box-shadow:inset 0 1px #ffffff12;
+}
+.gl-base #btPermissions .bt-line:first-child,#btStudio #btOptions .bt-line:first-child{border:none}
+#btStudio :is(.gl-card,#btOptions,#btPermissions) .bt-line{
+  border-color:var(--gl-line);padding-block:7px;cursor:pointer;
+}
+#btStudio .gl-card .bt-line+.bt-line{border-top:1px solid var(--gl-line)}
+#btStudio #btSolidHint{margin:0 0 8px}
+#btStudio .bt-line:has(input:disabled){cursor:default;opacity:.65}
+#btStudio .bt-line output{font-size:12px;width:36px}
+#btStudio .bt-line input[type=range]{flex:0 1 43%;min-width:40px;margin-left:auto}
+#btStudio .bt-line #btDial{padding:6px 10px}
+#btStudio #btDial option{background:var(--gl-color-bg);color:var(--gl-color-text)}
+.gl-base #btWalls{gap:9px;padding:3px 2px 5px}
+.gl-base #btWalls button,.gl-base #btLoops button{padding:0;height:auto;aspect-ratio:1.2;border-radius:13px;border:1px solid #fff4}
+.gl-base #btLoops button{aspect-ratio:1.65}
+.gl-base #btLoops span,.gl-base #btWalls span{color:#fff;background:linear-gradient(transparent,#070f20da);padding:16px 1px 6px}
+.gl-base #btWalls img,.gl-base #btLoops img{transition:transform .26s var(--gl-curve)}
+.gl-base #btWalls button:hover img,.gl-base #btLoops button:hover img{transform:scale(1.055)}
+.gl-base #btWalls button[aria-pressed=true],.gl-base .live-grid button[aria-pressed=true]{
+  outline:2px solid var(--gl-color-accent);outline-offset:2px;
+}
+.gl-base #btWalls button[aria-pressed=true]::after{
+  content:"✓";position:absolute;right:5px;top:5px;background:white;color:#0a1628;
+  width:16px;height:16px;font-size:11px;line-height:16px;border-radius:50%;
+}
+.gl-base #btLoops{margin:3px 2px 6px}
+.gl-base #btPages :is(button:not(.bt-link,[data-tint],[data-loop],[data-scene],[data-scheme]),select,.bt-text),
+.gl-base :is(.settings,.add-sheet,.sheet) :is(.btn.ghost,.btn.engine-remove,.order-list button,.as-own-icon),
+.gl-base dialog.ui-pop .ui-cancel {
+  background:var(--gl-button);border:1px solid var(--gl-line);color:var(--gl-color-text);box-shadow:inset 0 1px #ffffff1c
+}
+.gl-base #btPages button:not(.bt-link,[data-tint],[data-loop],[data-scene],[data-scheme]):hover,
+.gl-base :is(.settings,.add-sheet,.sheet) :is(.btn.ghost,.order-list button,.as-own-icon):hover,
+.gl-base dialog.ui-pop .ui-cancel:hover{background:var(--gl-hover)}
+.gl-base #btPages :is(#btAudio,#btDurations) button[aria-pressed=true]{
+  color:var(--gl-active-text);background:var(--gl-active);box-shadow:0 1px 5px #10163120;
+}
+.gl-base #btPages button.bt-primary,.gl-base :is(.settings,.add-sheet,.sheet) .btn.primary,.gl-base dialog.ui-pop .ui-ok:not(.danger){
+  background:var(--gl-color-accent);color:var(--gl-on-accent);border:1px solid var(--gl-line)
+}
+.gl-base #btPages button.bt-primary:hover,.gl-base :is(.settings,.add-sheet,.sheet) .btn.primary:hover{filter:brightness(1.1)}
+.gl-base #btPages .bt-empty{padding:24px 14px}
+.gl-base #btPages .bt-group{padding:14px}
+.gl-base .bt-circle{
+  background:conic-gradient(var(--gl-color-accent) var(--progress),var(--gl-underlay) 0);padding:6px;
+  box-shadow:0 0 0 1px var(--gl-line),0 10px 28px #0b1d3820;
+}
+.gl-base .bt-circle div{background:linear-gradient(135deg,var(--gl-wash),var(--gl-color-bg));box-shadow:inset 0 1px 1px var(--gl-light)}
+.gl-base #btStatus{background:var(--gl-color-bg);border-color:var(--gl-line);color:inherit}
+.gl-base #btMatches button[aria-selected=true]{background:var(--gl-hover);box-shadow:inset 0 0 0 1px var(--gl-line)}
+.gl-base #btMatches button:hover{background:var(--gl-button)}
+.gl-base #btQuery{color:inherit;margin:0;padding:0;box-shadow:none}
+.gl-base .bt-query,.gl-base .bt-query kbd{border-color:var(--gl-line);color:inherit}
+.gl-base #btPalette .bt-query:focus-within{box-shadow:0 1px 0 var(--gl-color-accent)}
+
+/* Settings, the app chooser, and popovers share control shapes and focus rings. */
+.gl-base :is(#settingsDialog,#addSheet,#appDialog) :is(.s-title,.s-group-head,.wall-add,.sp-mode,.live-link,.pop-name,.as-own-head,.order-list,.wc-name,.as-own-icon,.s-select,.as-icon-url input){color:var(--gl-color-text)}
+.gl-base :is(#settingsDialog,#addSheet,#appDialog) :is(.s-hint,.s-head-sum,.s-info,.adv-mini,.s-slider-label,.s-slider output,.engine-state,.engine-desc,.chev,.live-local small,.live-controls label,.as-sub,.wc-desc,.as-own-note,.pick-tools label,.pick-tools output,#pickerEmpty,#liveStatus,.wall-for){
+  color:var(--gl-muted);
+}
+.gl-base #settingsDialog .s-head{padding:10px 11px;min-height:58px}
+.gl-base #settingsDialog .s-head:hover,.gl-base #settingsDialog .s-section.open{background:var(--gl-control)}
+.gl-base #settingsDialog .s-section{border:1px solid transparent;border-radius:18px;margin-bottom:3px}
+.gl-base #settingsDialog .s-section.open{border-color:var(--gl-line)}
+.gl-base #settingsDialog .s-icon{background:var(--gl-button);border:1px solid var(--gl-line);color:var(--gl-color-accent);border-radius:11px;width:35px;height:35px}
+.gl-base #settingsDialog .s-head-title{font-weight:620;letter-spacing:-.018em}
+.gl-base #settingsDialog .s-head-sum{font-size:12px}
+.gl-base #settingsDialog .s-section.open .s-icon{color:var(--gl-on-accent);background:var(--gl-color-accent)}
+.gl-base #settingsDialog :is(.s-group,.s-row,.live-controls,.s-info,.wall-add),
+.gl-base #addSheet :is(.pick-tools,.as-own,.widget-card){border-color:var(--gl-line)}
+.gl-base #settingsDialog .wall-add {border-color:var(--gl-line)!important}
+.gl-base #settingsDialog .wall-item[aria-checked=true]{box-shadow:0 0 0 2px var(--gl-color-accent)}
+.gl-base #settingsDialog :is(.s-select,.s-input),.gl-base #addSheet :is(#pickerFind,.as-own-row input[type=text],.as-icon-url input),
+.gl-base #appDialog input[type=text],.gl-base #btStudio #btPages input.bt-text{
+  background:var(--gl-control);border:1px solid var(--gl-line);border-radius:12px;
+  color:var(--gl-color-text);box-shadow:inset 0 1px 3px #0f1b340a;
+}
+.gl-base #settingsDialog .s-select{appearance:auto;padding:7px 9px;max-width:62%}
+.gl-base #settingsDialog .s-select option{color:var(--gl-color-text);background:var(--gl-color-bg)}
+.gl-base #settingsDialog .live-link{color:var(--gl-color-accent)}
+.gl-base #settingsDialog #liveSaved[aria-pressed=true]{color:var(--gl-positive)}
+.gl-base #settingsDialog #liveRemove,.gl-base :is(.settings,.sheet,.add-sheet,.menu:not(.w-menu)) :is(.danger,.danger-ghost,.as-own-note.error,.form-error){color:var(--gl-error)}
+.gl-base #settingsDialog .cc-swatch[aria-checked=true]{box-shadow:0 0 0 2px var(--gl-color-bg),0 0 0 4px var(--gl-color-accent)}
+.gl-base :is(#btStudio,#btPalette,#addSheet,#settingsDialog,#appDialog) input:not([type=range])::placeholder{
+  color:var(--gl-muted);opacity:.84;
+}
+.gl-base #addSheet .as-head{padding:18px 22px 7px}
+.gl-base #addSheet .as-pane{padding:6px 22px 20px}
+.gl-base #addSheet .as-title{font-size:16px;letter-spacing:-.024em}
+.gl-base #addSheet .as-row{margin:8px 0 14px}
+.gl-base #addSheet .pick-tools{padding-bottom:12px;margin-bottom:10px}
+.gl-base #addSheet #pickerFind{height:36px;max-width:none}
+.gl-base #addSheet .pop-icon{box-shadow:0 2px 6px #0c183620}
+.gl-base #addSheet .pop-tick{background:var(--gl-color-accent);color:var(--gl-on-accent);box-shadow:0 0 0 1.5px var(--gl-active),0 2px 7px #091b4636}
+.gl-base #addSheet .pop-item:hover,.gl-base #addSheet[data-view=list] #popGrid .pop-item:hover{background:var(--gl-hover)}
+.gl-base #addSheet[data-view=list] #popGrid .pop-item.added{background-color:var(--gl-control)}
+.gl-base #addSheet .widget-card{background:var(--gl-control);border:1px solid var(--gl-line)}
+.gl-base #addSheet .widget-card:hover{background:var(--gl-hover)}
+.gl-base #addSheet .wc-name{font-size:16px;font-weight:620}
+.gl-base .menu:not(.w-menu) button:is(:hover,:focus-visible){background:var(--gl-hover)}
+.gl-base .menu:not(.w-menu) hr{background:var(--gl-line)}
+.gl-base .menu:not(.w-menu) button{border-radius:10px;font-size:13px;font-weight:510;padding:9px 12px}
+.gl-base .menu:not(.w-menu){border-radius:18px}
+.gl-base :is(#btStudio,#settingsDialog) :is(input.toggle,.bt-line input[type=checkbox]){
+  width:40px;height:24px;padding:3px;border:0;margin:0;position:relative;
+  background:rgb(var(--gl-ink)/.24);box-shadow:inset 0 1px 2px #08132c24;
+}
+.gl-base :is(#btStudio,#settingsDialog) :is(input.toggle,.bt-line input[type=checkbox]):checked{background:var(--gl-toggle)}
+.gl-base #btStudio .bt-line input[type=checkbox]::before,.gl-base #settingsDialog input.toggle::after{
+  width:18px;height:18px;background:white;box-shadow:0 1px 4px #06102442;
+}
+.gl-base #btStudio .bt-line input[type=checkbox]:checked::before,.gl-base #settingsDialog input.toggle:checked::after{transform:translateX(16px)}
+.gl-base :is(#btStudio,#addSheet,#settingsDialog) input[type=range]{
+  appearance:none;background:none;margin:0;padding:0;height:24px;border:none;border-radius:0;
+}
+.gl-base :is(#btStudio,#addSheet,#settingsDialog) input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:20px;
+  background:linear-gradient(90deg,var(--gl-color-accent) var(--fill),rgb(var(--gl-ink)/.19) var(--fill));
+}
+.gl-base :is(#btStudio,#addSheet,#settingsDialog) input[type=range]::-webkit-slider-thumb{
+  width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 1px #0001,0 2px 5px #07102645;transition:transform .16s;
+}
+.gl-base :is(#btStudio,#addSheet,#settingsDialog) input[type=range]:enabled:active::-webkit-slider-thumb{transform:scale(1.15)}
+.gl-base :is(.topbar,.dock-wrap,#btStudio,#btPalette,#settingsDialog,#appDialog,#addSheet,.ui-pop,.menu:not(.w-menu))
+  :is(button,a,summary,select,input:not(.sr-input,#btQuery)):focus-visible{
+  outline:2px solid var(--gl-color-accent);outline-offset:2px;
+}
+.gl-base :is(#addSheet,#btStudio,#settingsDialog) :is(.pop-item,.s-head,.widget-card,.s-group-head):focus-visible{outline-offset:-3px}
+.gl-base :is(#btStudio,#addSheet,#btPalette,.settings,.sheet) button:active:not(:disabled){scale:.975}
+.gl-base :is(.bt-surface,.settings,.add-sheet) button{transition:scale .15s var(--gl-curve),background-color .18s,color .18s,box-shadow .18s}
+.gl-base .bt-surface section:not([hidden]){animation:gl-fade .21s var(--gl-curve)}
+@keyframes gl-fade {from{opacity:.36;translate:0 3px}to{opacity:1;translate:0 0}}
+
+/* Widgets can carry their own theme or palette. Only the glass preset gets
+   this finish, with enough contrast for legacy widget content in white. */
+.gl-base .widget:not(.theme-own,.bg-dark,.bg-clear),.gl-base .w-menu{
+  background:linear-gradient(145deg,#ffffff14,transparent 45%),color-mix(in srgb,rgba(var(--bt-hue),.95) calc(45% + var(--gl-density) * 35%),#080e2166);
+  backdrop-filter:var(--gl-deep-filter);border-color:#ffffff45;box-shadow:var(--gl-edge),var(--gl-shadow-soft)
+}
+.gl-base .w-menu{background:linear-gradient(145deg,#ffffff14,transparent 45%),rgba(var(--bt-hue),.91)}
+.gl-base .w-menu .s-seg button:not([aria-checked=true]){color:white}
+.gl-base.gl-solid :is(.widget:not(.theme-own,.bg-clear),.w-menu){background:rgb(var(--bt-hue));backdrop-filter:none}
+.gl-base.gl-solid :is(.add-sheet,.sheet,#btPalette)::backdrop{backdrop-filter:none}
+.gl-base.gl-solid .search.open .sr-bar{background:var(--gl-color-surface)}
+
+/* Window and input adaptations */
+@media (max-width:720px){
+  .gl-base #addSheet .widget-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gl-base .profiles button{padding-inline:12px}
+  .gl-base #btFocus:not(.timing){width:44px}
+}
+@media(max-width:600px){
+  .gl-base #addSheet .as-pane{padding:6px 14px 16px}
+  .gl-base #addSheet .as-head{padding:14px}
+  .gl-base #addSheet .as-tabs button{padding-inline:13px}
+  .gl-base #addSheet .as-row{flex-wrap:wrap}
+  .gl-base .profiles.open{max-width:calc(100vw - 30px);overflow:auto;scrollbar-width:none;flex:none}
+  .gl-base .profiles.open button{flex:none}
+  .gl-base .profiles.open~button{display:none!important}
+  .gl-base .sr-hint-inner{font-size:11px}
+}
+@media (max-width:470px){
+  .gl-base #btStudio[open],.gl-base #settingsDialog{inset:8px;width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);margin:auto}
+  .gl-base #btNav{margin:0 12px 4px}
+  .gl-base #btPages{padding-inline:15px}
+  .gl-base #btNav button{font-size:11px;padding-inline:2px;flex:auto}
+  .gl-base #btSchemes button{font-size:12px;gap:4px}
+  .gl-base .topbar{padding:14px 12px;gap:6px}
+  .gl-base.clock-mini .time{top:14px}
+  .gl-base #btStudio .gl-card{padding-inline:10px}
+  .gl-base #btStudio .bt-line input[type=range]{flex-basis:36%}
+  .gl-base #btStudio .bt-line{gap:6px}
+  .gl-base #addSheet .widget-cards{grid-template-columns:minmax(0,1fr)}
+  .gl-base #settingsDialog .s-seg button{padding:7px 8px;font-size:12px}
+  .gl-base #settingsDialog .s-btnrow{flex-wrap:wrap}
+  .gl-base #settingsDialog .s-slider{grid-template-columns:minmax(77px,94px) minmax(45px,1fr) 43px}
+  .gl-base #settingsDialog .sp-head{gap:7px;padding:14px}
+  .gl-base #settingsDialog .sp-head h2{font-size:18px}
+  .gl-base #settingsDialog .sp-mode{display:none}
+  .gl-base #settingsDialog .s-body{padding-inline:8px}
+  .gl-base .search.open .sr-engine{max-width:115px;padding-inline:4px 9px;margin-right:6px}
+  .gl-base .search.open .sr-input{font-size:14px}
+  .gl-base .search:not(.open) .sr-input{font-size:13.5px}
+  .gl-base #btFind{padding:0 8px}
+  .gl-base #btStudio .bt-actions button{padding-inline:4px}
+  .gl-base #btWalls button{aspect-ratio:.95}
+  .gl-base #btWalls span{font-size:10px}
+  .gl-base .dock{max-width:94vw}
+}
+@media (max-width:370px){
+  .gl-base #btStudio #btAudio{display:grid;grid-template-columns:1fr 1fr}
+  .gl-base #btStudio #btDurations{gap:3px}
+  .gl-base #btStudio #btDurations button{padding-inline:3px}
+  .gl-base #btStudio #btSchemes button{gap:3px}
+  .gl-base #settingsDialog .s-row:has(>.s-seg){flex-wrap:wrap}
+  .gl-base #btPages .bt-line:has(input.bt-text){flex-wrap:wrap}
+  .gl-base #btStudio .gl-card label{font-size:12px}
+  .gl-base #btStudio .gl-card>label:has(input[type=range]){grid-template-columns:88px 1fr 36px}
+}
+@media (max-height:540px){
+  .gl-base .dock-wrap{bottom:2vh}
+  .gl-base:not(.clock-mini) .time{top:max(68px,14vh)}
+  .gl-base .sr-menu,.gl-base .sr-results{max-height:max(90px,calc(100vh - 240px))}
+  .gl-base .search .sr-hint{height:24px}
+}
+.gl-base.bt-economy *,.gl-base.bt-economy *::before,.gl-base.bt-economy *::after{
+  animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important
+}
+.gl-base.bt-economy :is(.tile,.round-btn,.widget-card,.pop-icon,.wall-item img,#btWalls img,.live-grid img):is(:hover,:focus-visible,:active){transform:none;scale:1}
+@media (prefers-reduced-motion:reduce){
+  .gl-base *,.gl-base *::before,.gl-base *::after{
+    animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important
+  }
+  .gl-base :is(.widget-card,.pop-item,.wall-item,.live-grid button,#btWalls button):hover :is(img,.pop-icon),
+  .gl-base :is(.tile,.round-btn,.widget-card,.pop-icon):is(:hover,:focus-visible,:active){transform:none;scale:1}
+}
+@media (forced-colors:active){
+  body.liquid-time #clockPolish,body.liquid-time #clockLens{display:none}
+  body.liquid-time #clockDigits{background:none;color:CanvasText;filter:none;mask:none}
+  .gl-base :is(.toggle,.bt-line input[type=checkbox],input[type=range]){appearance:auto!important}
+  .gl-base :is(.toggle,.bt-line input[type=checkbox])::before,.gl-base .toggle::after{display:none}
+  .gl-base button:is([aria-selected=true],[aria-checked=true],[aria-pressed=true]){outline:2px solid Highlight}
+}

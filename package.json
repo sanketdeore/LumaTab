@@ -1,0 +1,15 @@
+{
+  "name": "lumatab",
+  "version": "2.2.1",
+  "private": true,
+  "description": "A Chrome new tab with a Liquid Glass clock, customizable dock and two workspaces.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/glass.test.mjs",
+    "icons:unpack": "node tools/shortcut-icons.mjs unpack",
+    "icons:pack": "node tools/shortcut-icons.mjs pack"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

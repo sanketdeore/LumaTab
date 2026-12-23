@@ -1,0 +1,21 @@
+LumaTab shortcut icons, adapted from BetterTab Glass
+
+The original PNG and SVG files are stored losslessly in icons.json.
+Each key is the original filename without its extension.
+
+Dashboard Icons by the Homarr Labs project and its contributors
+https://github.com/homarr-labs/dashboard-icons
+Source files under webp/ with the same names as the PNG assets.
+The original WebP marks have been resized, placed on tile backgrounds
+and converted to PNG for this edition. The Apache License 2.0 is
+included in LICENSE.txt.
+
+Stack Overflow icon from Simple Icons
+https://github.com/simple-icons/simple-icons/blob/develop/icons/stackoverflow.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+Color, padding and background applied for this edition.
+
+The Prime Video tile is from BetterTab Glass 2.0.1.
+
+All third-party names and marks are used for identification of their
+respective websites. They belong to their owners. No endorsement is implied.

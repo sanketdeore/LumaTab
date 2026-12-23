@@ -1,0 +1,91 @@
+import artwork from '../assets/brands/icons.json' with { type: 'json' };
+
+// Exact hosts only. A shortcut added by hand uses the same artwork as a preset.
+const icons = new Map(Object.entries({
+  "youtube.com": "youtube",
+  "netflix.com": "netflix",
+  "primevideo.com": "prime-video",
+  "open.spotify.com": "spotify",
+  "instagram.com": "instagram",
+  "web.whatsapp.com": "whatsapp",
+  "music.youtube.com": "youtube-music",
+  "x.com": "x",
+  "reddit.com": "reddit",
+  "twitch.tv": "twitch",
+  "disneyplus.com": "disney-plus",
+  "hotstar.com": "jiohotstar",
+  "crunchyroll.com": "crunchyroll",
+  "tv.apple.com": "apple-tv-plus",
+  "pinterest.com": "pinterest",
+  "mail.google.com": "gmail",
+  "calendar.google.com": "google-calendar",
+  "drive.google.com": "google-drive",
+  "docs.google.com": "google-docs",
+  "sheets.google.com": "google-sheets",
+  "notion.so": "notion",
+  "app.slack.com": "slack",
+  "github.com": "github",
+  "figma.com": "figma",
+  "claude.ai": "claude-ai",
+  "chatgpt.com": "chatgpt",
+  "linkedin.com": "linkedin",
+  "outlook.office.com": "microsoft-outlook",
+  "teams.microsoft.com": "microsoft-teams",
+  "app.zoom.us": "zoom",
+  "canva.com": "canva",
+  "trello.com": "atlassian-trello",
+  "meet.google.com": "google-meet",
+  "gemini.google.com": "google-gemini",
+  "perplexity.ai": "perplexity",
+  "atlassian.com": "jira",
+  "app.asana.com": "asana",
+  "linear.app": "linear",
+  "miro.com": "miro",
+  "dropbox.com": "dropbox",
+  "airtable.com": "airtable",
+  "app.clickup.com": "clickup",
+  "keep.google.com": "google-keep",
+  "office.com": "microsoft-365",
+  "stackoverflow.com": "stackoverflow",
+  "discord.com": "discord",
+  "app.todoist.com": "todoist",
+  "youtu.be": "youtube",
+  "m.youtube.com": "youtube",
+  "spotify.com": "spotify",
+  "m.instagram.com": "instagram",
+  "whatsapp.com": "whatsapp",
+  "api.whatsapp.com": "whatsapp",
+  "wa.me": "whatsapp",
+  "twitter.com": "x",
+  "mobile.twitter.com": "x",
+  "old.reddit.com": "reddit",
+  "new.reddit.com": "reddit",
+  "jiohotstar.com": "jiohotstar",
+  "pinterest.in": "pinterest",
+  "gmail.com": "gmail",
+  "notion.com": "notion",
+  "app.notion.com": "notion",
+  "slack.com": "slack",
+  "chat.openai.com": "chatgpt",
+  "outlook.live.com": "microsoft-outlook",
+  "outlook.com": "microsoft-outlook",
+  "outlook.office365.com": "microsoft-outlook",
+  "teams.live.com": "microsoft-teams",
+  "zoom.us": "zoom",
+  "zoom.com": "zoom",
+  "asana.com": "asana",
+  "clickup.com": "clickup",
+  "microsoft365.com": "microsoft-365",
+  "todoist.com": "todoist"
+}));
+
+export function builtInIcon(url) {
+  let site;
+  try { site = new URL(url); } catch { return ''; }
+  if (!['http:', 'https:'].includes(site.protocol)) return '';
+  const host = site.hostname.replace(/^www\./, '');
+  let name = icons.get(host);
+  if (host === 'docs.google.com' && /^\/spreadsheets(?:\/|$)/.test(site.pathname)) name = 'google-sheets';
+  if (host === 'atlassian.com' && !/^\/software\/jira(?:\/|$)/.test(site.pathname)) return '';
+  return name ? artwork[name] ?? '' : '';
+}
